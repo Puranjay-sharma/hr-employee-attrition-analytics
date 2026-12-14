@@ -1,0 +1,31 @@
+table dim_departments
+	lineageTag: 6052d618-208a-4f9a-a01d-c163f652f42a
+
+	column department_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 552f290c-e50d-4cf2-8530-3a2e98ab65de
+		summarizeBy: none
+		sourceColumn: department_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_name
+		dataType: string
+		lineageTag: 95797ee9-0a78-42b7-99be-16acba8f80ed
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_departments = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("d:\Work\projects\04-hr-employee-attrition-analytics\output\dim_departments.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"department_id", Int64.Type}, {"department_name", type text}})
+				in
+				  #"Changed column type"

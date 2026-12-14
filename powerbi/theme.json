@@ -1,0 +1,15 @@
+{
+  "name": "HR_People_Executive_Violet",
+  "dataColors": ["#6D28D9", "#0F766E", "#DC2626", "#D97706", "#334155", "#64748B"],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#6D28D9",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#FFFFFF"}}}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 8}]
+      }
+    }
+  }
+}

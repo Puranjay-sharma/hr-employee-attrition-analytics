@@ -1,0 +1,65 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 380,
+            "y": 140
+          },
+          "nodeIndex": "fact_employees",
+          "size": {
+            "height": 260,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 40
+          },
+          "nodeIndex": "dim_departments",
+          "size": {
+            "height": 160,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 700,
+            "y": 40
+          },
+          "nodeIndex": "dim_job_roles",
+          "size": {
+            "height": 200,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 260
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 190,
+            "width": 234
+          }
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

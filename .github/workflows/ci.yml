@@ -1,0 +1,29 @@
+name: HR Attrition Pipeline & QA Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Rebuild full pipeline from raw data & run QA checks
+        run: |
+          python scripts/01_clean_and_hr_schema.py
+          python scripts/02_eda_ml_and_charts.py
+          python scripts/03_build_interactive_dashboard.py
+          python scripts/04_verify_sql.py
+          python scripts/05_validate_pipeline.py

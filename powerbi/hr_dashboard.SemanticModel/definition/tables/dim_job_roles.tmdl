@@ -1,0 +1,67 @@
+table dim_job_roles
+	lineageTag: 88b4187d-6578-42e6-9cdf-94a87957226d
+
+	column job_role_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 327758e6-47e1-4f99-924f-367393a9c714
+		summarizeBy: none
+		sourceColumn: job_role_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role
+		dataType: string
+		lineageTag: 60b4f87c-ba9f-4003-bc5a-248451addd0d
+		summarizeBy: none
+		sourceColumn: job_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column headcount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 19117a96-7e9f-4d88-b98b-a6e9940a86d9
+		summarizeBy: none
+		sourceColumn: headcount
+
+		annotation SummarizationSetBy = Automatic
+
+	column exits
+		dataType: int64
+		formatString: #,0
+		lineageTag: a0ca8190-1131-4335-8704-5f21ec2139c4
+		summarizeBy: none
+		sourceColumn: exits
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_attrition_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 657961c0-3794-41ac-a5d6-b5dcc2c36e17
+		summarizeBy: none
+		sourceColumn: role_attrition_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_monthly_income
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: e2fb3a17-122e-4bdc-95bf-1851120c2f6c
+		summarizeBy: none
+		sourceColumn: avg_monthly_income
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_job_roles = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("d:\Work\projects\04-hr-employee-attrition-analytics\output\dim_job_roles.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"job_role_id", Int64.Type}, {"job_role", type text}, {"headcount", Int64.Type}, {"exits", Int64.Type}, {"role_attrition_rate_pct", type number}, {"avg_monthly_income", type number}})
+				in
+				  #"Changed column type"

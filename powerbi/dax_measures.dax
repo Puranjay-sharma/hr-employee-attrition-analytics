@@ -1,0 +1,26 @@
+-- =============================================================================
+-- DAX Measure Library — HR Workforce, Attrition Drivers & ML Risk Scoring
+-- =============================================================================
+
+Total Employees = COUNTROWS(fact_employees)
+
+Attrition Exits = SUM(fact_employees[attrition_flag])
+
+Retained Employees = [Total Employees] - [Attrition Exits]
+
+Attrition Rate % = DIVIDE([Attrition Exits], [Total Employees], 0)
+
+Avg Monthly Income ($) = AVERAGE(fact_employees[monthly_income])
+
+OverTime Attrition Rate % = CALCULATE([Attrition Rate %], fact_employees[overtime] = "Yes")
+
+No-OverTime Attrition Rate % = CALCULATE([Attrition Rate %], fact_employees[overtime] = "No")
+
+Avg ML Flight Risk % = AVERAGE(fact_employees[ml_attrition_risk_prob])
+
+Active High-Risk Staff =
+CALCULATE(
+    COUNTROWS(fact_employees),
+    fact_employees[attrition_flag] = 0,
+    fact_employees[ml_risk_tier] = "High Risk (>=40%)"
+)

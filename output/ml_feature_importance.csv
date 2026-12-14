@@ -1,0 +1,16 @@
+feature,log_odds_coef,abs_coef
+OverTime_Yes,1.8022,1.8022
+JobRole_Research Director,-0.8959,0.8959
+BusinessTravel_Non-Travel,-0.8658,0.8658
+BusinessTravel_Travel_Frequently,0.8181,0.8181
+JobRole_Laboratory Technician,0.798,0.798
+JobRole_Sales Representative,0.7961,0.7961
+TotalWorkingYears,-0.677,0.677
+EducationField_Technical Degree,0.5619,0.5619
+YearsAtCompany,0.5267,0.5267
+StockOptionLevel,-0.5152,0.5152
+YearsSinceLastPromotion,0.506,0.506
+YearsInCurrentRole,-0.5026,0.5026
+JobRole_Healthcare Representative,-0.4765,0.4765
+EnvironmentSatisfaction,-0.4426,0.4426
+JobSatisfaction,-0.4214,0.4214

@@ -1,0 +1,48 @@
+/// HR Workforce Attrition, Retention & ML Flight-Risk Measures
+table _Measures
+	lineageTag: 2b409838-71de-46fc-8527-8e7febeb78b5
+
+	/// Total workforce headcount
+	measure 'Total Employees' = COUNTROWS(fact_employees)
+		formatString: #,0
+		displayFolder: Core KPIs
+		lineageTag: 2c3dca23-8a69-41a1-890a-a37aed78d693
+
+	/// Total voluntary/involuntary attrition exits
+	measure 'Attrition Exits' = SUM(fact_employees[attrition_flag])
+		formatString: #,0
+		displayFolder: Core KPIs
+		lineageTag: b42bac26-8472-46c5-98e6-7b425e8c4741
+
+	/// Attrition Rate %
+	measure 'Attrition Rate %' = DIVIDE([Attrition Exits], [Total Employees], 0)
+		formatString: 0.0%
+		displayFolder: Core KPIs
+		lineageTag: 70a07056-04f4-403c-80a5-fc75e14d4970
+
+	/// Average Monthly Base Income
+	measure 'Avg Monthly Income' = AVERAGE(fact_employees[monthly_income])
+		formatString: \$#,0
+		displayFolder: Compensation
+		lineageTag: 032ad6cd-9613-491a-b196-4e3ce4b1fc53
+
+	/// Retained employees in historical sample scored >=40% CV model risk (educational case study)
+	measure 'Active High-Risk Staff' = CALCULATE(COUNTROWS(fact_employees), fact_employees[attrition_flag] = 0, fact_employees[ml_risk_tier] = "High Risk (>=40%)")
+		formatString: #,0
+		displayFolder: ML Flight Risk
+		lineageTag: ff4686d4-de12-4f68-87ee-9fd53ff36209
+
+	/// Average CV Attrition Probability
+	measure 'Avg ML Flight Risk %' = AVERAGE(fact_employees[ml_attrition_risk_prob])
+		formatString: 0.0%
+		displayFolder: ML Flight Risk
+		lineageTag: a0e47bc3-bfc2-455e-b215-7d47515d8d5d
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				  #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"

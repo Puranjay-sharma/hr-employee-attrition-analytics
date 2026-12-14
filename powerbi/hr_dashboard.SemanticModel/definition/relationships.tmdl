@@ -1,0 +1,7 @@
+relationship bc1cb770-cf33-4d8b-948c-fa99990d8847
+	fromColumn: fact_employees.department_id
+	toColumn: dim_departments.department_id
+
+relationship 41616b6c-0a24-4f25-98bd-9eaf972836fb
+	fromColumn: fact_employees.job_role_id
+	toColumn: dim_job_roles.job_role_id
